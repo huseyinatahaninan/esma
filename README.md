@@ -2,14 +2,10 @@
 
 A web app you open from your iPhone Home Screen. It works offline once it has loaded.
 
-## Put it on GitHub Pages
-1. Create a new **public** repo on github.com (e.g. `esma`).
-2. Upload everything in this folder to the root of the repo: `index.html`, `names.json`, `sw.js`, `manifest.webmanifest`, and the `fonts/` and `icons/` folders.
-3. Open the repo's **Settings → Pages**. Under *Source* choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
-4. After a minute or so the site is live at `https://<your-username>.github.io/esma/`.
+**Live:** https://huseyinatahaninan.github.io/esma/
 
 ## Add it to your iPhone
-1. Open that URL in **Safari**.
+1. Open the link above in **Safari**.
 2. Tap **Share → Add to Home Screen**.
 3. Open it once from the new icon while you're online, so it saves itself for offline use.
 
