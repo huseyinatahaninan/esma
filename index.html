@@ -247,7 +247,7 @@ document.addEventListener("visibilitychange", () => {
 fetch("names.json").then(r => r.json()).then(d => { NAMES = d; render(); });
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
-  let reloaded = false;
+  let reloaded = !navigator.serviceWorker.controller;   // no reload on a first visit
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded) { reloaded = true; location.reload(); } });
 }
 </script>
