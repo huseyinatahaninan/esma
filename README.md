@@ -16,7 +16,7 @@ A web app you open from your iPhone Home Screen. It works offline once it has lo
 ## How it works
 - Day 1 is Ar-Raḥmān on 12 December 2026. The app moves forward one Name each day, by your phone's local date, and starts again after 99.
 - Allāh is shown as the opening entry in **All 99**. The Tirmidhī list counts the 99 Names that belong to Him starting from Ar-Raḥmān.
-- To change the start date, edit `START` near the top of the script in `index.html`.
+- Anyone can set their own Day 1 under **Start date** at the bottom of the Today screen. The choice is saved on their phone. `DEFAULT_START` in `index.html` sets the shared default.
 - After you change any file, bump `CACHE` in `sw.js` (for example to `esma-v2`) so phones pick up the new version.
 
 ## Sources
