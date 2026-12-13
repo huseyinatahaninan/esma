@@ -245,7 +245,11 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden && dayNumber() !== shown) { shown = dayNumber(); render(); }
 });
 fetch("names.json").then(r => r.json()).then(d => { NAMES = d; render(); });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded) { reloaded = true; location.reload(); } });
+}
 </script>
 </body>
 </html>
