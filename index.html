@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esmâ — 99 Names</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Esmâ">
+<meta name="theme-color" content="#f3ead6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1b16" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:"Amiri";font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Amiri";font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2")}
+:root{
+  --paper:#f3ead6;--paper2:#ebe0c7;--ink:#2f261c;--soft:#6b5b47;--faint:#9c8a70;
+  --accent:#8b3a1f;--gold:#a8844e;--rule:#cdb990;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --ar:"Amiri","Geeza Pro","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#1f1b16;--paper2:#29241d;--ink:#eadfc8;--soft:#bfae90;--faint:#8a7a62;
+  --accent:#d9895f;--gold:#c4a26b;--rule:#4a3f30;}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);font-size:17px;line-height:1.55;
+  background-image:radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.35),transparent 60%),
+  radial-gradient(ellipse at 50% 120%,rgba(120,90,40,.10),transparent 55%);
+  background-attachment:fixed;min-height:100vh;
+  padding:calc(env(safe-area-inset-top) + 8px) 0 calc(env(safe-area-inset-bottom) + 76px)}
+main{max-width:560px;margin:0 auto;padding:0 22px}
+.ar{font-family:var(--ar);direction:rtl}
+.meta{text-align:center;color:var(--soft);font-size:13px;letter-spacing:.06em;margin:14px 0 2px}
+.meta .hijri{display:block;font-style:italic;letter-spacing:0;color:var(--faint)}
+.orn{display:flex;align-items:center;gap:10px;color:var(--gold);margin:14px 0}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--rule),transparent)}
+.orn span{font-size:14px}
+.hero{text-align:center;padding:4px 0 6px}
+.num{font-size:13px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.num .ar{font-size:18px;letter-spacing:0;margin-left:6px}
+.name{font-size:76px;line-height:1.6;margin:22px 0 0;font-weight:700;color:var(--ink)}
+.name.long{font-size:48px}
+.tl{font-style:italic;font-size:24px;margin:0;color:var(--accent)}
+.means{margin:16px auto 0;max-width:440px}
+.mean{font-size:19px;margin:6px 0}
+.mean small{display:block;font-size:11px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+section{margin:26px 0}
+h2{font-weight:normal;font-variant:small-caps;letter-spacing:.12em;font-size:15px;color:var(--accent);margin:0 0 8px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+.root{font-size:28px;word-spacing:.4em;margin:0 0 4px;text-align:right}
+.verse{background:var(--paper2);border:1px solid var(--rule);border-radius:4px;padding:16px 16px 12px;position:relative}
+.verse .ar{font-size:24px;line-height:2;text-align:right;margin:0 0 10px}
+.verse p{margin:0 0 8px}
+.verse .tr{color:var(--soft)}
+.cite{font-size:13px;color:var(--faint);font-style:italic}
+.note{font-size:14px;color:var(--soft);font-style:italic;margin:0 0 8px}
+.dua .ar{font-size:24px;line-height:2;text-align:right;margin:0 0 6px}
+.dua .tlit{font-style:italic;color:var(--soft);margin:0 0 6px}
+.drop::first-letter{font-size:2.6em;float:left;line-height:.9;padding:4px 6px 0 0;color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;margin-left:auto;font-variant:normal;letter-spacing:.05em}
+.seg button{all:unset;font-family:var(--serif);font-size:12px;padding:2px 10px;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.pager{display:flex;justify-content:space-between;margin:10px 0 0}
+.pager button,.btn{all:unset;cursor:pointer;color:var(--accent);font-size:15px;padding:8px 4px}
+/* list */
+.list{list-style:none;padding:0;margin:10px 0}
+.list li a{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
+.list .n{color:var(--faint);font-size:13px;text-align:right}
+.list .t{font-style:italic;color:var(--accent);font-size:17px;line-height:1.2}
+.list .e{display:block;font-style:normal;color:var(--soft);font-size:13px;line-height:1.3;margin-top:2px}
+.list .a{font-size:26px;line-height:1.3}
+.list li.today a{background:var(--paper2)}
+.list li.today .n{color:var(--accent)}
+.title{text-align:center;font-weight:normal;font-size:24px;margin:18px 0 0}
+.title small{display:block;font-size:13px;color:var(--soft);font-style:italic}
+footer{font-size:12.5px;color:var(--faint);margin:34px 0 10px;line-height:1.5}
+footer p{margin:0 0 6px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:0;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--rule);padding:8px 0 calc(env(safe-area-inset-bottom) + 8px)}
+nav.tabs a{flex:0 1 160px;text-align:center;color:var(--soft);text-decoration:none;font-size:13px;letter-spacing:.08em;font-variant:small-caps;padding:4px 0}
+nav.tabs a .i{display:block;font-size:20px;line-height:1.2;font-variant:normal}
+nav.tabs a.on{color:var(--accent)}
+.fade{animation:f .35s ease}
+@media (prefers-color-scheme:dark){body{background-image:radial-gradient(ellipse at 50% -10%,rgba(255,220,160,.06),transparent 60%)}}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<nav class="tabs">
+  <a href="#/today" id="tab-today"><span class="i">۞</span>today</a>
+  <a href="#/all" id="tab-all"><span class="i">❦</span>all 99</a>
+</nav>
+<script>
+const START = [2026, 12, 12];            // Day 1 = Ar-Raḥmān
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const arNum = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+let NAMES = [];
+let lang = "en";
+try { lang = localStorage.getItem("lang") || "en"; } catch (e) {}
+
+function dayNumber(d = new Date()) {
+  const today = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const start = Date.UTC(START[0], START[1] - 1, START[2]);
+  const diff = Math.round((today - start) / 86400000);
+  return ((diff % 99) + 99) % 99 + 1;
+}
+function dateLine(d = new Date()) {
+  const g = d.toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  let h = "";
+  try { h = new Intl.DateTimeFormat((lang === "tr" ? "tr-TR" : "en-GB") + "-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e) {}
+  return `${esc(g)}${h ? `<span class="hijri">${esc(h)}</span>` : ""}`;
+}
+function invocation(x) {
+  if (x.n === 0) return null;
+  const tl = "Yā " + x.tl.replace(/^(A[lrsdtnzṣḍṭẓ]h?|Adh|Ash)-/, "");
+  let ar = x.ar.replace(/^ال(ْ)?/, "");
+  ar = ar.replace(/^(.)ّ/, "$1").replace(/^(.)([ً-ِْٰ]*)ّ/, "$1$2");
+  return { ar: "يَا " + ar, tl };
+}
+function langSeg() {
+  return `<span class="seg" role="group" aria-label="Language">
+    <button data-lang="en" aria-pressed="${lang === "en"}">EN</button>
+    <button data-lang="tr" aria-pressed="${lang === "tr"}">TR</button></span>`;
+}
+function card(x, mode) {
+  const v = x.verse, d = x.dua, inv = !d && invocation(x);
+  const refl = lang === "tr" ? x.rTR : x.rEN;
+  const pos = mode === "today"
+    ? `<p class="meta">${lang === "tr" ? "Gün" : "Day"} ${x.n} / 99 · ${dateLine()}</p>`
+    : `<p class="meta">&nbsp;</p>`;
+  const L = lang === "tr"
+    ? { root: "kök", q: "kur'ân'da", r: "tefekkür", du: "dua & zikir", nov: "Bu isim hadis listesinden gelir; Kur'ân'da bu isimle geçen bir ayet yoktur." }
+    : { root: "root", q: "in the qurʾān", r: "reflection", du: "dua & dhikr", nov: "This Name comes from the hadith list; no Quranic verse names Allah with it directly." };
+  return `<article class="fade">
+  ${pos}
+  <div class="orn"><span>✦</span></div>
+  <div class="hero">
+    <div class="num">${x.n ? `№ ${x.n}<span class="ar">${arNum(x.n)}</span>` : (lang === "tr" ? "İsm-i Zât" : "The Name")}</div>
+    <h1 class="name ar${x.ar.length > 12 ? " long" : ""}" lang="ar">${esc(x.ar)}</h1>
+    <p class="tl">${esc(x.tl)}</p>
+    <div class="means">
+      <p class="mean"><small>English</small>${esc(x.en)}</p>
+      <p class="mean" lang="tr"><small>Türkçe</small>${esc(x.tr)}</p>
+    </div>
+  </div>
+  <div class="orn"><span>❧</span></div>
+  <section><h2>${L.root}</h2>
+    <p class="root ar" lang="ar">${esc(x.root)}</p>
+    <p>${esc(x.rn)}</p>
+  </section>
+  <section><h2>${L.q}</h2>
+    ${v ? `${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}
+    <div class="verse">
+      <p class="ar" lang="ar">${esc(v.ar)}</p>
+      <p>${esc(v.en)}</p>
+      <p class="tr" lang="tr">${esc(v.tr)}</p>
+      <p class="cite">${esc(v.surah)} ${esc(v.ref)} · Pickthall · Diyanet</p>
+    </div>` : `<p class="note">${L.nov}</p>`}
+  </section>
+  <section><h2>${L.r} ${langSeg()}</h2>
+    <p class="drop" lang="${lang}">${esc(refl)}</p>
+  </section>
+  <section class="dua"><h2>${L.du}</h2>
+    ${d ? `<p class="ar" lang="ar">${esc(d.ar)}</p>
+      ${d.tl ? `<p class="tlit">${esc(d.tl)}</p>` : ""}
+      <p>${esc(lang === "tr" && d.tr ? d.tr : d.en)}</p>
+      <p class="cite">${esc(d.src)}</p>`
+    : `<p class="ar" lang="ar">${esc(inv.ar)}</p><p class="tlit">${esc(inv.tl)}</p>
+      <p class="cite">${lang === "tr" ? "Bu isimle dua ederken" : "Calling on Allah by this Name"} — al-Aʿrāf 7:180</p>`}
+  </section>
+  ${mode === "detail" ? `<div class="pager">
+    <button data-go="${(x.n + 99) % 100}">‹ ${esc(NAMES[(x.n + 99) % 100].tl)}</button>
+    <button data-go="${(x.n + 1) % 100}">${esc(NAMES[(x.n + 1) % 100].tl)} ›</button></div>` : ""}
+  ${footer()}
+</article>`;
+}
+function footer() {
+  return `<footer>
+  <p>The 99 Names follow the list in Jāmiʿ at-Tirmidhī 3507. Reflections are short summaries in the spirit of al-Ghazālī's <i>al-Maqṣad al-Asnā</i>, written for this app.</p>
+  <p>Quran: Uthmani text from The Noble Qurʾān Encyclopedia (quranenc.com); English, Marmaduke Pickthall (1930); Turkish, Diyanet İşleri Başkanlığı — both via Tanzil.net.</p>
+  <p>Content was drafted with AI and has not been reviewed by a scholar.</p></footer>`;
+}
+function list() {
+  const t = dayNumber();
+  return `<div class="fade"><h1 class="title">Asmāʾ al-Ḥusnā<small>${lang === "tr" ? "Esmâ-i Hüsnâ — en güzel isimler" : "The Most Beautiful Names"}</small></h1>
+  <ul class="list">${NAMES.map(x => `<li class="${x.n === t ? "today" : ""}"><a href="#/name/${x.n}">
+    <span class="n">${x.n || "·"}</span>
+    <span class="t">${esc(x.tl)}<span class="e">${esc(lang === "tr" ? x.tr : x.en)}</span></span>
+    <span class="a ar" lang="ar">${esc(x.ar)}</span></a></li>`).join("")}</ul>${footer()}</div>`;
+}
+function render() {
+  const h = location.hash || "#/today";
+  let m;
+  $("#tab-today").classList.toggle("on", h === "#/today");
+  $("#tab-all").classList.toggle("on", h.startsWith("#/all") || h.startsWith("#/name"));
+  document.documentElement.lang = lang;
+  if (h.startsWith("#/all")) $("#app").innerHTML = list();
+  else if ((m = h.match(/^#\/name\/(\d+)/)) && NAMES[+m[1]]) $("#app").innerHTML = card(NAMES[+m[1]], "detail");
+  else $("#app").innerHTML = card(NAMES[dayNumber()], "today");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.lang) { lang = b.dataset.lang; try { localStorage.setItem("lang", lang); } catch (e) {} render(); }
+  if (b.dataset.go) { location.hash = "#/name/" + b.dataset.go; scrollTo(0, 0); }
+});
+addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
+let shown = dayNumber();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && dayNumber() !== shown) { shown = dayNumber(); render(); }
+});
+fetch("names.json").then(r => r.json()).then(d => { NAMES = d; render(); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
