@@ -57,6 +57,9 @@ h2::after{content:"";flex:1;height:1px;background:var(--rule)}
 .verse p{margin:0 0 8px}
 .verse .tr{color:var(--soft)}
 .cite{font-size:13px;color:var(--faint);font-style:italic}
+.cite a,footer a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:2px}
+.cite a:hover,footer a:hover{color:var(--accent)}
+.means .cite{margin:10px 0 0}
 .note{font-size:14px;color:var(--soft);font-style:italic;margin:0 0 8px}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;margin-left:auto;font-variant:normal;letter-spacing:.05em}
 .seg button{all:unset;font-family:var(--serif);font-size:12px;padding:2px 10px;color:var(--soft);cursor:pointer}
@@ -125,6 +128,20 @@ function langSeg() {
     <button data-lang="en" aria-pressed="${lang === "en"}">EN</button>
     <button data-lang="tr" aria-pressed="${lang === "tr"}">TR</button></span>`;
 }
+const BW = { "أ":"A","ء":"A","ا":"A","ب":"b","ت":"t","ث":"v","ج":"j","ح":"H","خ":"x","د":"d","ذ":"*","ر":"r","ز":"z","س":"s","ش":"$","ص":"S","ض":"D","ط":"T","ظ":"Z","ع":"E","غ":"g","ف":"f","ق":"q","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","و":"w","ي":"y" };
+const CORPUS_FIX = { hymn: "hmn" }; // the Corpus files al-Muhaymin under ه م ن
+function ext(url, text) { return `<a href="${url}" target="_blank" rel="noopener">${text}</a>`; }
+function rootLinks(root) {
+  return root.split(" · ").map(r => {
+    let bw = r.split(" ").map(c => BW[c] || "").join("");
+    bw = CORPUS_FIX[bw] || bw;
+    return ext(`https://corpus.quran.com/qurandictionary.jsp?q=${encodeURIComponent(bw)}`, `<span lang="ar">${esc(r)}</span>`);
+  }).join(" · ");
+}
+function verseUrl(ref) {
+  const [s, a] = ref.split(":");
+  return `https://quran.com/${s}/${a}?translations=19,77`; // 19 Pickthall, 77 Diyanet
+}
 function card(x, mode) {
   const v = x.verse;
   const pos = mode === "today"
@@ -143,12 +160,14 @@ function card(x, mode) {
     <div class="means">
       <p class="mean"><small>English</small>${esc(x.en)}</p>
       <p class="mean" lang="tr"><small>Türkçe</small>${esc(x.tr)}</p>
+      <p class="cite">${lang === "tr" ? "İsim listesi" : "Names list"}: ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")}</p>
     </div>
   </div>
   <div class="orn"><span>❧</span></div>
   <section><h2>${L.root} ${langSeg()}</h2>
     <p class="root ar" lang="ar">${esc(x.root)}</p>
     <p>${esc(x.rn)}</p>
+    <p class="cite">${lang === "tr" ? "Kökün Kur'ân'daki kullanımları" : "Every use of this root in the Qurʾān"}: ${rootLinks(x.root)} · Quranic Arabic Corpus</p>
   </section>
   <section><h2>${L.q}</h2>
     ${v ? `${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}
@@ -156,7 +175,7 @@ function card(x, mode) {
       <p class="ar" lang="ar">${esc(v.ar)}</p>
       <p>${esc(v.en)}</p>
       <p class="tr" lang="tr">${esc(v.tr)}</p>
-      <p class="cite">${esc(v.surah)} ${esc(v.ref)} · Pickthall · Diyanet</p>
+      <p class="cite">${ext(verseUrl(v.ref), `${esc(v.surah)} ${esc(v.ref)}`)} · Pickthall · Diyanet · quran.com</p>
     </div>` : `<p class="note">${L.nov}</p>`}
   </section>
   ${mode === "today" ? startPanel() : ""}
@@ -187,8 +206,8 @@ function setStart(v) {
 }
 function footer() {
   return `<footer>
-  <p>The 99 Names follow the list in Jāmiʿ at-Tirmidhī 3507.</p>
-  <p>Quran: Uthmani text from The Noble Qurʾān Encyclopedia (quranenc.com); English, Marmaduke Pickthall (1930); Turkish, Diyanet İşleri Başkanlığı — both via Tanzil.net.</p>
+  <p>The 99 Names follow the list in ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")}. Roots link to the ${ext("https://corpus.quran.com/", "Quranic Arabic Corpus")}.</p>
+  <p>Quran: Uthmani text from The Noble Qurʾān Encyclopedia (${ext("https://quranenc.com/", "quranenc.com")}); English, Marmaduke Pickthall (1930); Turkish, Diyanet İşleri Başkanlığı — both via ${ext("https://tanzil.net/trans/", "Tanzil.net")}. Verse links open on ${ext("https://quran.com/", "quran.com")}.</p>
   <p>Content was drafted with AI and has not been reviewed by a scholar.</p></footer>`;
 }
 function list() {
