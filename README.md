@@ -17,7 +17,6 @@ A web app you open from your iPhone Home Screen. It works offline once it has lo
 
 ## Sources
 - Names: Jāmiʿ at-Tirmidhī 3507.
-- Reflections: short summaries in the spirit of al-Ghazālī's *al-Maqṣad al-Asnā*.
 - Quran Arabic: Uthmani text (quranenc.com, via the `quran-json` package).
 - English: Pickthall (1930). Turkish: Diyanet İşleri Başkanlığı. Both come via Tanzil.net.
 - The content was drafted with AI and has not been reviewed by a scholar.

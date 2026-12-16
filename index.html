@@ -60,7 +60,6 @@ h2::after{content:"";flex:1;height:1px;background:var(--rule)}
 .note{font-size:14px;color:var(--soft);font-style:italic;margin:0 0 8px}
 .dua .ar{font-size:24px;line-height:2;text-align:right;margin:0 0 6px}
 .dua .tlit{font-style:italic;color:var(--soft);margin:0 0 6px}
-.drop::first-letter{font-size:2.6em;float:left;line-height:.9;padding:4px 6px 0 0;color:var(--accent)}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;margin-left:auto;font-variant:normal;letter-spacing:.05em}
 .seg button{all:unset;font-family:var(--serif);font-size:12px;padding:2px 10px;color:var(--soft);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
@@ -137,13 +136,12 @@ function langSeg() {
 }
 function card(x, mode) {
   const v = x.verse, d = x.dua, inv = !d && invocation(x);
-  const refl = lang === "tr" ? x.rTR : x.rEN;
   const pos = mode === "today"
     ? `<p class="meta">${lang === "tr" ? "Gün" : "Day"} ${x.n} / 99 · ${dateLine()}</p>`
     : `<p class="meta">&nbsp;</p>`;
   const L = lang === "tr"
-    ? { root: "kök", q: "kur'ân'da", r: "tefekkür", du: "dua & zikir", nov: "Bu isim hadis listesinden gelir; Kur'ân'da bu isimle geçen bir ayet yoktur." }
-    : { root: "root", q: "in the qurʾān", r: "reflection", du: "dua & dhikr", nov: "This Name comes from the hadith list; no Quranic verse names Allah with it directly." };
+    ? { root: "kök", q: "kur'ân'da", du: "dua & zikir", nov: "Bu isim hadis listesinden gelir; Kur'ân'da bu isimle geçen bir ayet yoktur." }
+    : { root: "root", q: "in the qurʾān", du: "dua & dhikr", nov: "This Name comes from the hadith list; no Quranic verse names Allah with it directly." };
   return `<article class="fade">
   ${pos}
   <div class="orn"><span>✦</span></div>
@@ -170,10 +168,7 @@ function card(x, mode) {
       <p class="cite">${esc(v.surah)} ${esc(v.ref)} · Pickthall · Diyanet</p>
     </div>` : `<p class="note">${L.nov}</p>`}
   </section>
-  <section><h2>${L.r} ${langSeg()}</h2>
-    <p class="drop" lang="${lang}">${esc(refl)}</p>
-  </section>
-  <section class="dua"><h2>${L.du}</h2>
+  <section class="dua"><h2>${L.du} ${langSeg()}</h2>
     ${d ? `<p class="ar" lang="ar">${esc(d.ar)}</p>
       ${d.tl ? `<p class="tlit">${esc(d.tl)}</p>` : ""}
       <p>${esc(lang === "tr" && d.tr ? d.tr : d.en)}</p>
@@ -209,7 +204,7 @@ function setStart(v) {
 }
 function footer() {
   return `<footer>
-  <p>The 99 Names follow the list in Jāmiʿ at-Tirmidhī 3507. Reflections are short summaries in the spirit of al-Ghazālī's <i>al-Maqṣad al-Asnā</i>, written for this app.</p>
+  <p>The 99 Names follow the list in Jāmiʿ at-Tirmidhī 3507.</p>
   <p>Quran: Uthmani text from The Noble Qurʾān Encyclopedia (quranenc.com); English, Marmaduke Pickthall (1930); Turkish, Diyanet İşleri Başkanlığı — both via Tanzil.net.</p>
   <p>Content was drafted with AI and has not been reviewed by a scholar.</p></footer>`;
 }
