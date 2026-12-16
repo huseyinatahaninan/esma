@@ -129,7 +129,7 @@ function langSeg() {
     <button data-lang="en" aria-pressed="${lang === "en"}">EN</button>
     <button data-lang="tr" aria-pressed="${lang === "tr"}">TR</button></span>`;
 }
-const RISALE = "https://www.erisale.com/tr/", TDV = "https://islamansiklopedisi.org.tr/esma-i-husna";
+const RISALE = "https://www.erisale.com/tr/";
 function ext(url, text) { return `<a href="${url}" target="_blank" rel="noopener">${text}</a>`; }
 function verseUrl(ref) {
   const [s, a] = ref.split(":");
@@ -141,8 +141,8 @@ function card(x, mode) {
     ? `<p class="meta">${lang === "tr" ? "Gün" : "Day"} ${x.n} / 99 · ${dateLine()}</p>`
     : `<p class="meta">&nbsp;</p>`;
   const L = lang === "tr"
-    ? { q: "kur'ân'da", nov: "Bu isim hadis listesinden gelir; Kur'ân'da bu isimle geçen bir ayet yoktur." }
-    : { q: "in the qurʾān", nov: "This Name comes from the hadith list; no Quranic verse names Allah with it directly." };
+    ? { q: "kur'ân'da" }
+    : { q: "in the qurʾān" };
   return `<article class="fade">
   ${pos}
   <div class="orn"><span>✦</span></div>
@@ -155,21 +155,19 @@ function card(x, mode) {
       <p class="cite">${x.ensrc === "q"
         ? `English: Pickthall, ${ext(verseUrl("112:1"), "Qurʾān 112:1")} · ${lang === "tr" ? "Bu isim Tirmizî 3507 listesinde yer almaz" : "not in the Tirmidhī 3507 list"}`
         : `${lang === "tr" ? "İsim ve İngilizce anlamı" : "Name and English meaning"}: ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")} (Darussalam)`}</p>
-      <div class="mean" lang="tr"><small>Türkçe</small>
-        ${x.trR ? `<p class="trm">${esc(x.trR)}</p><p class="cite">Risale-i Nur, ${ext(RISALE + x.rn, esc(x.rnl))}</p>` : ""}
-        ${x.trT ? `<p class="trm">${esc(x.trT)}</p><p class="cite">${ext(TDV, "TDV İslâm Ansiklopedisi, “Esmâ-i Hüsnâ”")}</p>` : ""}
-      </div>
+      ${x.trR ? `<div class="mean" lang="tr"><small>Türkçe</small>
+        <p class="trm">${esc(x.trR)}</p><p class="cite">Risale-i Nur, ${ext(RISALE + x.rn, esc(x.rnl))}</p>
+      </div>` : ""}
     </div>
   </div>
   <div class="orn"><span>❧</span></div>
   <section><h2>${L.q} ${langSeg()}</h2>
-    ${v ? `${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}
-    <div class="verse">
+    ${v ? `<div class="verse">
       <p class="ar" lang="ar">${esc(v.ar)}</p>
       <p>${esc(v.en)}</p>
       <p class="tr" lang="tr">${esc(v.tr)}</p>
       <p class="cite">${ext(verseUrl(v.ref), `${esc(v.surah)} ${esc(v.ref)}`)} · Pickthall · Diyanet · quran.com</p>
-    </div>` : `<p class="note">${L.nov}</p>`}
+    </div>` : ""}
   </section>
   ${mode === "today" ? startPanel() : ""}
   ${mode === "detail" ? `<div class="pager">
@@ -201,14 +199,14 @@ function footer() {
   return `<footer>
   <p>The Names and their English meanings follow ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")} in the Darussalam translation on sunnah.com. Al-Aḥad, which that narration does not list, is added from Qurʾān 112:1.</p>
   <p>Quran: Uthmani text from The Noble Qurʾān Encyclopedia (${ext("https://quranenc.com/", "quranenc.com")}); English, Marmaduke Pickthall (1930); Turkish, Diyanet İşleri Başkanlığı — both via ${ext("https://tanzil.net/trans/", "Tanzil.net")}. Verse links open on ${ext("https://quran.com/", "quran.com")}.</p>
-  <p>Turkish meanings come from two sources, each shown with its own link: Bediüzzaman Said Nursî's Risale-i Nur (the passage on ${ext("https://www.erisale.com/", "eRisale")}, for the Names it explains) and the table in the “Esmâ-i Hüsnâ” article of ${ext(TDV, "TDV İslâm Ansiklopedisi")}. Each line is a short summary of its source, written with AI help and not reviewed by a scholar; follow the link for the exact wording.</p></footer>`;
+  <p>Turkish: quoted from Bediüzzaman Said Nursî's Risale-i Nur, with a link to the passage on ${ext("https://www.erisale.com/", "eRisale")}.</p></footer>`;
 }
 function list() {
   const t = dayNumber();
   return `<div class="fade"><h1 class="title">Asmāʾ al-Ḥusnā<small>${lang === "tr" ? "Esmâ-i Hüsnâ — en güzel isimler" : "The Most Beautiful Names"}</small></h1>
   <ul class="list">${NAMES.map(x => `<li class="${x.n === t ? "today" : ""}"><a href="#/name/${x.n}">
     <span class="n">${x.n || "·"}</span>
-    <span class="t">${esc(x.tl)}<span class="e">${esc(lang === "tr" ? x.tr : x.en)}</span></span>
+    <span class="t">${esc(x.tl)}${lang === "tr" ? "" : `<span class="e">${esc(x.en)}</span>`}</span>
     <span class="a ar" lang="ar">${esc(x.ar)}</span></a></li>`).join("")}</ul>${footer()}</div>`;
 }
 function render() {
