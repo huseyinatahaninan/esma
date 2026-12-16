@@ -58,8 +58,6 @@ h2::after{content:"";flex:1;height:1px;background:var(--rule)}
 .verse .tr{color:var(--soft)}
 .cite{font-size:13px;color:var(--faint);font-style:italic}
 .note{font-size:14px;color:var(--soft);font-style:italic;margin:0 0 8px}
-.dua .ar{font-size:24px;line-height:2;text-align:right;margin:0 0 6px}
-.dua .tlit{font-style:italic;color:var(--soft);margin:0 0 6px}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;margin-left:auto;font-variant:normal;letter-spacing:.05em}
 .seg button{all:unset;font-family:var(--serif);font-size:12px;padding:2px 10px;color:var(--soft);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
@@ -122,26 +120,19 @@ function dateLine(d = new Date()) {
   try { h = new Intl.DateTimeFormat((lang === "tr" ? "tr-TR" : "en-GB") + "-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(d); } catch (e) {}
   return `${esc(g)}${h ? `<span class="hijri">${esc(h)}</span>` : ""}`;
 }
-function invocation(x) {
-  if (x.n === 0) return null;
-  const tl = "Yā " + x.tl.replace(/^(A[lrsdtnzṣḍṭẓ]h?|Adh|Ash)-/, "");
-  let ar = x.ar.replace(/^ال(ْ)?/, "");
-  ar = ar.replace(/^(.)ّ/, "$1").replace(/^(.)([ً-ِْٰ]*)ّ/, "$1$2");
-  return { ar: "يَا " + ar, tl };
-}
 function langSeg() {
   return `<span class="seg" role="group" aria-label="Language">
     <button data-lang="en" aria-pressed="${lang === "en"}">EN</button>
     <button data-lang="tr" aria-pressed="${lang === "tr"}">TR</button></span>`;
 }
 function card(x, mode) {
-  const v = x.verse, d = x.dua, inv = !d && invocation(x);
+  const v = x.verse;
   const pos = mode === "today"
     ? `<p class="meta">${lang === "tr" ? "Gün" : "Day"} ${x.n} / 99 · ${dateLine()}</p>`
     : `<p class="meta">&nbsp;</p>`;
   const L = lang === "tr"
-    ? { root: "kök", q: "kur'ân'da", du: "dua & zikir", nov: "Bu isim hadis listesinden gelir; Kur'ân'da bu isimle geçen bir ayet yoktur." }
-    : { root: "root", q: "in the qurʾān", du: "dua & dhikr", nov: "This Name comes from the hadith list; no Quranic verse names Allah with it directly." };
+    ? { root: "kök", q: "kur'ân'da", nov: "Bu isim hadis listesinden gelir; Kur'ân'da bu isimle geçen bir ayet yoktur." }
+    : { root: "root", q: "in the qurʾān", nov: "This Name comes from the hadith list; no Quranic verse names Allah with it directly." };
   return `<article class="fade">
   ${pos}
   <div class="orn"><span>✦</span></div>
@@ -155,7 +146,7 @@ function card(x, mode) {
     </div>
   </div>
   <div class="orn"><span>❧</span></div>
-  <section><h2>${L.root}</h2>
+  <section><h2>${L.root} ${langSeg()}</h2>
     <p class="root ar" lang="ar">${esc(x.root)}</p>
     <p>${esc(x.rn)}</p>
   </section>
@@ -167,14 +158,6 @@ function card(x, mode) {
       <p class="tr" lang="tr">${esc(v.tr)}</p>
       <p class="cite">${esc(v.surah)} ${esc(v.ref)} · Pickthall · Diyanet</p>
     </div>` : `<p class="note">${L.nov}</p>`}
-  </section>
-  <section class="dua"><h2>${L.du} ${langSeg()}</h2>
-    ${d ? `<p class="ar" lang="ar">${esc(d.ar)}</p>
-      ${d.tl ? `<p class="tlit">${esc(d.tl)}</p>` : ""}
-      <p>${esc(lang === "tr" && d.tr ? d.tr : d.en)}</p>
-      <p class="cite">${esc(d.src)}</p>`
-    : `<p class="ar" lang="ar">${esc(inv.ar)}</p><p class="tlit">${esc(inv.tl)}</p>
-      <p class="cite">${lang === "tr" ? "Bu isimle dua ederken" : "Calling on Allah by this Name"} — al-Aʿrāf 7:180</p>`}
   </section>
   ${mode === "today" ? startPanel() : ""}
   ${mode === "detail" ? `<div class="pager">
