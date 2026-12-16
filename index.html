@@ -59,6 +59,8 @@ h2::after{content:"";flex:1;height:1px;background:var(--rule)}
 .cite a,footer a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:2px}
 .cite a:hover,footer a:hover{color:var(--accent)}
 .means .cite{margin:10px 0 0}
+.means .trm{margin:6px 0 0}
+.means .trm+.cite{margin:2px 0 8px}
 .note{font-size:14px;color:var(--soft);font-style:italic;margin:0 0 8px}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;margin-left:auto;font-variant:normal;letter-spacing:.05em}
 .seg button{all:unset;font-family:var(--serif);font-size:12px;padding:2px 10px;color:var(--soft);cursor:pointer}
@@ -150,14 +152,13 @@ function card(x, mode) {
     <p class="tl">${esc(x.tl)}</p>
     <div class="means">
       <p class="mean"><small>English</small>${esc(x.en)}</p>
-      <p class="mean" lang="tr"><small>Türkçe</small>${esc(x.tr)}</p>
       <p class="cite">${x.ensrc === "q"
         ? `English: Pickthall, ${ext(verseUrl("112:1"), "Qurʾān 112:1")} · ${lang === "tr" ? "Bu isim Tirmizî 3507 listesinde yer almaz" : "not in the Tirmidhī 3507 list"}`
         : `${lang === "tr" ? "İsim ve İngilizce anlamı" : "Name and English meaning"}: ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")} (Darussalam)`}</p>
-      <p class="cite">${lang === "tr" ? "Türkçe anlam" : "Turkish meaning"}: ${[
-        x.rn ? `Risale-i Nur, ${ext(RISALE + x.rn, esc(x.rnl))}` : "",
-        x.notdv ? "" : ext(TDV, "TDV İslâm Ansiklopedisi, “Esmâ-i Hüsnâ”")
-      ].filter(Boolean).join(" · ")}</p>
+      <div class="mean" lang="tr"><small>Türkçe</small>
+        ${x.trR ? `<p class="trm">${esc(x.trR)}</p><p class="cite">Risale-i Nur, ${ext(RISALE + x.rn, esc(x.rnl))}</p>` : ""}
+        ${x.trT ? `<p class="trm">${esc(x.trT)}</p><p class="cite">${ext(TDV, "TDV İslâm Ansiklopedisi, “Esmâ-i Hüsnâ”")}</p>` : ""}
+      </div>
     </div>
   </div>
   <div class="orn"><span>❧</span></div>
@@ -200,7 +201,7 @@ function footer() {
   return `<footer>
   <p>The Names and their English meanings follow ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")} in the Darussalam translation on sunnah.com. Al-Aḥad, which that narration does not list, is added from Qurʾān 112:1.</p>
   <p>Quran: Uthmani text from The Noble Qurʾān Encyclopedia (${ext("https://quranenc.com/", "quranenc.com")}); English, Marmaduke Pickthall (1930); Turkish, Diyanet İşleri Başkanlığı — both via ${ext("https://tanzil.net/trans/", "Tanzil.net")}. Verse links open on ${ext("https://quran.com/", "quran.com")}.</p>
-  <p>Turkish meanings are short summaries of the cited sources: Bediüzzaman Said Nursî's Risale-i Nur (linked to the passage on ${ext("https://www.erisale.com/", "eRisale")}) where it explains the Name, and the table in the “Esmâ-i Hüsnâ” article of ${ext(TDV, "TDV İslâm Ansiklopedisi")}. They were written with AI help and have not been reviewed by a scholar.</p></footer>`;
+  <p>Turkish meanings come from two sources, each shown with its own link: Bediüzzaman Said Nursî's Risale-i Nur (the passage on ${ext("https://www.erisale.com/", "eRisale")}, for the Names it explains) and the table in the “Esmâ-i Hüsnâ” article of ${ext(TDV, "TDV İslâm Ansiklopedisi")}. Each line is a short summary of its source, written with AI help and not reviewed by a scholar; follow the link for the exact wording.</p></footer>`;
 }
 function list() {
   const t = dayNumber();
