@@ -51,7 +51,6 @@ main{max-width:560px;margin:0 auto;padding:0 22px}
 section{margin:26px 0}
 h2{font-weight:normal;font-variant:small-caps;letter-spacing:.12em;font-size:15px;color:var(--accent);margin:0 0 8px;display:flex;align-items:center;gap:10px}
 h2::after{content:"";flex:1;height:1px;background:var(--rule)}
-.root{font-size:28px;word-spacing:.4em;margin:0 0 4px;text-align:right}
 .verse{background:var(--paper2);border:1px solid var(--rule);border-radius:4px;padding:16px 16px 12px;position:relative}
 .verse .ar{font-size:24px;line-height:2;text-align:right;margin:0 0 10px}
 .verse p{margin:0 0 8px}
@@ -128,16 +127,7 @@ function langSeg() {
     <button data-lang="en" aria-pressed="${lang === "en"}">EN</button>
     <button data-lang="tr" aria-pressed="${lang === "tr"}">TR</button></span>`;
 }
-const BW = { "أ":"A","ء":"A","ا":"A","ب":"b","ت":"t","ث":"v","ج":"j","ح":"H","خ":"x","د":"d","ذ":"*","ر":"r","ز":"z","س":"s","ش":"$","ص":"S","ض":"D","ط":"T","ظ":"Z","ع":"E","غ":"g","ف":"f","ق":"q","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","و":"w","ي":"y" };
-const CORPUS_FIX = { hymn: "hmn" }; // the Corpus files al-Muhaymin under ه م ن
 function ext(url, text) { return `<a href="${url}" target="_blank" rel="noopener">${text}</a>`; }
-function rootLinks(root) {
-  return root.split(" · ").map(r => {
-    let bw = r.split(" ").map(c => BW[c] || "").join("");
-    bw = CORPUS_FIX[bw] || bw;
-    return ext(`https://corpus.quran.com/qurandictionary.jsp?q=${encodeURIComponent(bw)}`, `<span lang="ar">${esc(r)}</span>`);
-  }).join(" · ");
-}
 function verseUrl(ref) {
   const [s, a] = ref.split(":");
   return `https://quran.com/${s}/${a}?translations=19,77`; // 19 Pickthall, 77 Diyanet
@@ -148,8 +138,8 @@ function card(x, mode) {
     ? `<p class="meta">${lang === "tr" ? "Gün" : "Day"} ${x.n} / 99 · ${dateLine()}</p>`
     : `<p class="meta">&nbsp;</p>`;
   const L = lang === "tr"
-    ? { root: "kök", q: "kur'ân'da", nov: "Bu isim hadis listesinden gelir; Kur'ân'da bu isimle geçen bir ayet yoktur." }
-    : { root: "root", q: "in the qurʾān", nov: "This Name comes from the hadith list; no Quranic verse names Allah with it directly." };
+    ? { q: "kur'ân'da", nov: "Bu isim hadis listesinden gelir; Kur'ân'da bu isimle geçen bir ayet yoktur." }
+    : { q: "in the qurʾān", nov: "This Name comes from the hadith list; no Quranic verse names Allah with it directly." };
   return `<article class="fade">
   ${pos}
   <div class="orn"><span>✦</span></div>
@@ -164,12 +154,7 @@ function card(x, mode) {
     </div>
   </div>
   <div class="orn"><span>❧</span></div>
-  <section><h2>${L.root} ${langSeg()}</h2>
-    <p class="root ar" lang="ar">${esc(x.root)}</p>
-    <p>${esc(x.rn)}</p>
-    <p class="cite">${lang === "tr" ? "Kökün Kur'ân'daki kullanımları" : "Every use of this root in the Qurʾān"}: ${rootLinks(x.root)} · Quranic Arabic Corpus</p>
-  </section>
-  <section><h2>${L.q}</h2>
+  <section><h2>${L.q} ${langSeg()}</h2>
     ${v ? `${x.note ? `<p class="note">${esc(x.note)}</p>` : ""}
     <div class="verse">
       <p class="ar" lang="ar">${esc(v.ar)}</p>
@@ -206,7 +191,7 @@ function setStart(v) {
 }
 function footer() {
   return `<footer>
-  <p>The 99 Names follow the list in ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")}. Roots link to the ${ext("https://corpus.quran.com/", "Quranic Arabic Corpus")}.</p>
+  <p>The 99 Names follow the list in ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")}.</p>
   <p>Quran: Uthmani text from The Noble Qurʾān Encyclopedia (${ext("https://quranenc.com/", "quranenc.com")}); English, Marmaduke Pickthall (1930); Turkish, Diyanet İşleri Başkanlığı — both via ${ext("https://tanzil.net/trans/", "Tanzil.net")}. Verse links open on ${ext("https://quran.com/", "quran.com")}.</p>
   <p>Content was drafted with AI and has not been reviewed by a scholar.</p></footer>`;
 }
