@@ -150,7 +150,9 @@ function card(x, mode) {
     <div class="means">
       <p class="mean"><small>English</small>${esc(x.en)}</p>
       <p class="mean" lang="tr"><small>Türkçe</small>${esc(x.tr)}</p>
-      <p class="cite">${lang === "tr" ? "İsim listesi" : "Names list"}: ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")}</p>
+      <p class="cite">${x.ensrc === "q"
+        ? `English: Pickthall, ${ext(verseUrl("112:1"), "Qurʾān 112:1")} · ${lang === "tr" ? "Bu isim Tirmizî 3507 listesinde yer almaz" : "not in the Tirmidhī 3507 list"}`
+        : `${lang === "tr" ? "İsim ve İngilizce anlamı" : "Name and English meaning"}: ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")} (Darussalam)`}</p>
     </div>
   </div>
   <div class="orn"><span>❧</span></div>
@@ -191,9 +193,9 @@ function setStart(v) {
 }
 function footer() {
   return `<footer>
-  <p>The 99 Names follow the list in ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")}.</p>
+  <p>The Names and their English meanings follow ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")} in the Darussalam translation on sunnah.com. Al-Aḥad, which that narration does not list, is added from Qurʾān 112:1.</p>
   <p>Quran: Uthmani text from The Noble Qurʾān Encyclopedia (${ext("https://quranenc.com/", "quranenc.com")}); English, Marmaduke Pickthall (1930); Turkish, Diyanet İşleri Başkanlığı — both via ${ext("https://tanzil.net/trans/", "Tanzil.net")}. Verse links open on ${ext("https://quran.com/", "quran.com")}.</p>
-  <p>Content was drafted with AI and has not been reviewed by a scholar.</p></footer>`;
+  <p>The Turkish meanings and other notes were drafted with AI and have not been reviewed by a scholar.</p></footer>`;
 }
 function list() {
   const t = dayNumber();

@@ -1,4 +1,4 @@
-const CACHE = "esma-v7";
+const CACHE = "esma-v8";
 const FILES = ["./", "index.html", "names.json", "manifest.webmanifest",
   "fonts/amiri-arabic-400-normal.woff2", "fonts/amiri-arabic-700-normal.woff2",
   "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png"];
