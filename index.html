@@ -155,7 +155,7 @@ function card(x, mode) {
         ? `English: Pickthall, ${ext(verseUrl("112:1"), "Qurʾān 112:1")} · ${lang === "tr" ? "Bu isim Tirmizî 3507 listesinde yer almaz" : "not in the Tirmidhī 3507 list"}`
         : `${lang === "tr" ? "İsim ve İngilizce anlamı" : "Name and English meaning"}: ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")} (Darussalam)`}</p>
       ${x.lg ? `<div class="mean" lang="tr"><small>Türkçe</small>
-        ${x.lg ? `<p class="trm">${esc(x.lg)}</p><p class="cite">${ext("https://www.erisale.com/", "eRisale lügatı")}, ${esc(x.lgs)}</p>` : ""}
+        ${x.lg ? `<p class="trm">${esc(x.lg)}</p><p class="cite">${x.lgu ? ext(x.lgu, `${esc(x.lgs)} (sorularlarisale.com)`) : `${ext("https://www.erisale.com/", "eRisale lügatı")}, ${esc(x.lgs)}`}</p>` : ""}
       </div>` : ""}
     </div>
   </div>
@@ -199,7 +199,7 @@ function footer() {
   <p>The Names and their English meanings follow ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")} in the Darussalam translation on sunnah.com. Al-Aḥad, which that narration does not list, is added from Qurʾān 112:1.</p>
   <p>Quran: Uthmani text from The Noble Qurʾān Encyclopedia (${ext("https://quranenc.com/", "quranenc.com")}); English, Marmaduke Pickthall (1930); Turkish, Diyanet İşleri Başkanlığı — both via ${ext("https://tanzil.net/trans/", "Tanzil.net")}. Verse links open on ${ext("https://quran.com/", "quran.com")}.</p>
   <p>Transliterations follow the same Darussalam translation of Tirmidhī 3507.</p>
-  <p>Turkish: quoted from the eRisale lügatı, the dictionary built into ${ext("https://www.erisale.com/", "eRisale")} for Bediüzzaman Said Nursî's Risale-i Nur, with the book and page where the entry appears.</p></footer>`;
+  <p>Turkish: quoted from the eRisale lügatı, the dictionary built into ${ext("https://www.erisale.com/", "eRisale")} for Bediüzzaman Said Nursî's Risale-i Nur, with the book and page where the entry appears The entry for Allah is quoted from the Osmanlıca ve Dini Terimler Lügatı on ${ext("https://sorularlarisale.com/", "sorularlarisale.com")}.</p></footer>`;
 }
 function list() {
   const t = dayNumber();
