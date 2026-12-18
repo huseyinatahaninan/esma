@@ -20,4 +20,4 @@ A web app you open from your iPhone Home Screen. It works offline once it has lo
 - Quran Arabic: Uthmani text (quranenc.com, via the `quran-json` package).
 - English: Pickthall (1930). Turkish: Diyanet İşleri Başkanlığı. Both come via Tanzil.net.
 - Names and English meanings: Jāmiʿ at-Tirmidhī 3507 (Darussalam, sunnah.com); Al-Aḥad from Pickthall, Qurʾān 112:1.
-- Turkish meanings: exact entries from the eRisale lügatı (the Risale-i Nur dictionary on eRisale), with book and page.  Some Names instead quote the Osmanlıca ve Dini Terimler Lügatı on sorularlarisale.com, linked per Name.
+- Turkish meanings: exact entries from the eRisale lügatı (the Risale-i Nur dictionary on eRisale), with book and page.  Some Names instead quote another source (e.g. the Osmanlıca ve Dini Terimler Lügatı on sorularlarisale.com), named and linked under the entry.
