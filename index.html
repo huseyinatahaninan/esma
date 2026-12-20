@@ -155,7 +155,7 @@ function card(x, mode) {
         ? `English: Pickthall, ${ext(verseUrl("112:1"), "Qurʾān 112:1")} · ${lang === "tr" ? "Bu isim Tirmizî 3507 listesinde yer almaz" : "not in the Tirmidhī 3507 list"}`
         : `${lang === "tr" ? "İsim ve İngilizce anlamı" : "Name and English meaning"}: ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")} (Darussalam)`}</p>
       ${x.lg ? `<div class="mean" lang="tr"><small>Türkçe</small>
-        ${x.lg ? `<p class="trm">${esc(x.lg)}</p><p class="cite">${x.lgu ? ext(x.lgu, esc(x.lgs)) : `${ext("https://www.erisale.com/", "eRisale lügatı")}, ${esc(x.lgs)}`}</p>` : ""}
+        ${x.lg ? `<p class="trm">${esc(x.lg)}</p>${x.lgu ? `<p class="cite">${ext(x.lgu, esc(x.lgs))}</p>` : x.lgs ? `<p class="cite">${ext("https://www.erisale.com/", "eRisale lügatı")}, ${esc(x.lgs)}</p>` : ""}` : ""}
       </div>` : ""}
     </div>
   </div>
