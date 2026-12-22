@@ -19,5 +19,5 @@ A web app you open from your iPhone Home Screen. It works offline once it has lo
 - Names: Jāmiʿ at-Tirmidhī 3507.
 - Quran Arabic: Uthmani text (quranenc.com, via the `quran-json` package).
 - English: Pickthall (1930). Turkish: Diyanet İşleri Başkanlığı. Both come via Tanzil.net.
-- Names and English meanings: Jāmiʿ at-Tirmidhī 3507 (Darussalam, sunnah.com); Al-Aḥad from Pickthall, Qurʾān 112:1.
+- English meanings of the 99 Names: the short meanings on Islamic Portal (islamicportal.com/names-of-allah), each linked to that Name's page. The meaning of Allāh is from Jāmiʿ at-Tirmidhī 3507 (Darussalam, sunnah.com).
 - Turkish meanings: exact entries from the eRisale lügatı (the Risale-i Nur dictionary on eRisale), with book and page.  Some Names instead quote another source (e.g. the Osmanlıca ve Dini Terimler Lügatı on sorularlarisale.com), named and linked under the entry.
