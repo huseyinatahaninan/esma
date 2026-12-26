@@ -159,7 +159,7 @@ function card(x, mode) {
           : `${lang === "tr" ? "İsim" : "Name"}: ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")} (Darussalam)`}</p>`
         : `<p class="cite">${lang === "tr" ? "İsim ve İngilizce anlamı" : "Name and English meaning"}: ${ext("https://sunnah.com/tirmidhi:3507", "Jāmiʿ at-Tirmidhī 3507")} (Darussalam)</p>`}
       ${x.lg ? `<div class="mean" lang="tr"><small>Türkçe</small>
-        ${x.lg ? `<p class="trm">${esc(x.lg)}</p>${x.lgu ? `<p class="cite">${ext(x.lgu, esc(x.lgs))}</p>` : x.lgs ? `<p class="cite">${ext("https://www.erisale.com/", "eRisale lügatı")}, ${esc(x.lgs)}</p>` : ""}` : ""}
+        ${x.lg ? `<p class="trm">${esc(x.lg)}</p>${x.lgu ? `<p class="cite">${ext(x.lgu, esc(x.lgs))}</p>` : x.lgp ? `<p class="cite">${esc(x.lgp)}</p>` : x.lgs ? `<p class="cite">${ext("https://www.erisale.com/", "eRisale lügatı")}, ${esc(x.lgs)}</p>` : ""}` : ""}
       </div>` : ""}
     </div>
   </div>
